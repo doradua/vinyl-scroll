@@ -26,6 +26,11 @@ button{font:inherit}
 .top{position:absolute;left:0;right:0;top:0;z-index:5;background:linear-gradient(rgba(33,19,12,.85),rgba(33,19,12,0));display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(16px,4vw,40px)}
 .brand{margin:0;font:600 17px/1 Fraunces,Georgia,serif;letter-spacing:.01em}
 .brand span{white-space:nowrap;font:13px/1 'IBM Plex Mono',monospace;color:var(--mute);margin-left:10px}
+.back{flex:none;display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--mute);text-decoration:none;transition:color .2s}
+.back:hover{color:var(--ink)}
+.back:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:4px}
+.finLinks{display:flex;gap:28px;margin-top:clamp(18px,4vh,34px)}
+.finLinks .back{font-size:14px;color:#d9cdbf}
 .cap{position:absolute;z-index:4;left:clamp(16px,5vw,40px);right:clamp(16px,5vw,40px);bottom:calc(26px + env(safe-area-inset-bottom));max-width:520px;opacity:0;pointer-events:none;transform:translateY(var(--dy,0px));text-shadow:0 2px 18px rgba(33,19,12,.9)}
 .cap.on{pointer-events:auto}
 .cap h2{margin:0;font:600 clamp(30px,6vw,46px)/1.05 Fraunces,Georgia,serif}
@@ -94,7 +99,7 @@ button{font:inherit}
 #room .note{animation:nt 3.2s linear infinite;transform-box:fill-box;transform-origin:center}
 #room .note.n2{animation-delay:-1.1s}#room .note.n3{animation-delay:-2.2s}
 @keyframes nt{0%{transform:translate(0,0) rotate(-8deg);opacity:0}15%{opacity:1}100%{transform:translate(18px,-90px) rotate(10deg);opacity:0}}
-#fin{position:absolute;z-index:4;inset:0;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none}
+#fin{position:absolute;z-index:4;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none}
 .again{position:relative;width:clamp(210px,48vmin,300px);aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;color:#fbe8e4;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
 .again:hover{transform:scale(1.07)}
 .again:active{transform:scale(.96)}
@@ -120,6 +125,7 @@ button{font:inherit}
 
   <div class="top">
     <p class="brand">The Listening Room<span>LP · 33⅓</span></p>
+    <a class="back" href="https://doradua.github.io">← Portfolio</a>
   </div>
 
   <div id="persp">
@@ -435,6 +441,7 @@ button{font:inherit}
         <svg class="agTxt" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="agp" d="M100 100m-86 0a86 86 0 1 1 172 0a86 86 0 1 1 -172 0"></path></defs><text font-family="IBM Plex Mono, monospace" font-size="13" font-weight="500" fill="#f1e7da" letter-spacing="1.5" text-anchor="middle"><textPath href="#agp" startOffset="8.333%">START OVER</textPath><textPath href="#agp" startOffset="41.667%">START OVER</textPath><textPath href="#agp" startOffset="75%">START OVER</textPath><textPath href="#agp" startOffset="25%">✦</textPath><textPath href="#agp" startOffset="58.333%">✦</textPath><textPath href="#agp" startOffset="91.667%">✦</textPath></text></svg>
         <span class="agDisc" aria-hidden="true"><span class="agLab"></span></span>
       </button>
+      <div class="finLinks"><a class="back" href="https://doradua.github.io">Back to portfolio</a></div>
     </div>
   </div>
 </div>
