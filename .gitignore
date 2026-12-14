@@ -1,1 +1,8 @@
+node_modules/
+.next/
+out/
 .DS_Store
+.env*
+*.tsbuildinfo
+next-env.d.ts
+AGENTS.md

@@ -1,6 +1,8 @@
 # Vinyl, on scroll
 
-A single-page, scroll-driven story about a vinyl record, built with plain HTML, CSS and JavaScript — no libraries, no build step.
+A scroll-driven story about a vinyl record, in 3D built from plain DOM and SVG.
+
+Live at https://doradua.github.io/vinyl-scroll
 
 As you scroll:
 
@@ -11,23 +13,41 @@ As you scroll:
 5. Keep scrolling and the camera dives through the label hole into an attic where the instruments play on their own.
 6. After a few seconds, **Start over** takes you straight back to the beginning.
 
-Everything is a pure function of scroll progress, so scrolling back up plays the story in reverse. The page respects `prefers-reduced-motion`.
+Small handling sounds (the record leaving the sleeve, landing on the spindle, the needle touching the groove) are synthesised with the Web Audio API. Browsers only allow sound after the first click, tap or key press, so they stay silent until then.
 
-## Run it
+Everything is a function of scroll progress, so scrolling back up plays the story in reverse. The page respects `prefers-reduced-motion`.
 
-Open `index.html` in a browser, or serve the folder:
+## Built with
+
+- Next.js (static export) and TypeScript
+- React for the scene's markup; no other libraries
+- Hosted on GitHub Pages
+
+## Run it locally
 
 ```bash
-python3 -m http.server 8765
+npm install
+npm run dev
 ```
 
-Then visit <http://localhost:8765>.
+Then open http://localhost:3000/vinyl-scroll
+
+`npm run build` writes the static site to `out/`. To build it for the site root instead of `/vinyl-scroll`, run `BASE_PATH= npm run build`.
 
 ## Structure
 
-Everything lives in `index.html`:
+- `app/page.tsx` puts the scene together; `app/globals.css` holds the stage, sleeve, turntable and attic styles.
+- `components/` draws the scene once, as server-rendered markup:
+  - `Sleeve`: the album sleeve, front and back.
+  - `Record` and `RecordFace`: the record. The grooves stay still and only the label turns.
+  - `Turntable` and `Tonearm`: the deck, the controls and the arm.
+  - `CloseUp`: flat copies of the record and arm, used when the camera gets close.
+  - `Captions`, `TopBar`, `Attic`, `StartOver`.
+  - `StoryEngine`: the one client component; it starts the engine.
+- `lib/engine.ts` runs everything that moves from a single `requestAnimationFrame` loop, writing styles straight to the DOM. Elements it drives are tagged `data-r="…"`. Nothing moves through React state, so the page never re-renders while it animates.
+- `lib/geometry.ts` holds the timeline, the record and arm geometry, and the homography that keeps close-ups sharp (`matrix3d`).
+- `lib/sfx.ts` synthesises the sounds.
 
-- **CSS** — the warm brown stage, the sleeve, the turntable and the attic animations.
-- **3D world** — the sleeve, record and deck are DOM elements in a CSS 3D scene (`#persp` / `#world`).
-- **Sharp zoom** — when the camera gets close, the record and arm are redrawn at screen resolution and mapped onto the 3D positions with a homography (`matrix3d`).
-- **Attic** — an SVG scene revealed through a circular `clip-path` that grows out of the label hole.
+## Deploy
+
+Pushing to `main` builds and publishes the site with GitHub Actions (`.github/workflows/deploy.yml`). In the repository's Settings → Pages, set the source to **GitHub Actions**.
