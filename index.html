@@ -15,7 +15,7 @@ button{font:inherit}
 .p3{transform-style:preserve-3d}
 .btn:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
 .btn:disabled{cursor:default}
-#track{position:relative;height:996vh}
+#track{position:relative;height:926vh}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
   background:radial-gradient(70% 58% at var(--lx,50%) var(--ly,40%),#8b5a37 0%,#55331f 42%,#21130c 100%)}
 #stage::before{content:'';position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(32% 30% at 28% 30%,rgba(224,170,82,.16),rgba(224,170,82,0) 70%),radial-gradient(30% 28% at 74% 72%,rgba(227,155,148,.13),rgba(227,155,148,0) 70%);animation:bgDrift 22s ease-in-out infinite alternate}
@@ -462,7 +462,7 @@ const th = 50 * Math.PI / 180;
 const G = {C: [140, 150], P: [310, 45], La: 196, R0: 104, R1: 42, SIDE: 96, inY: -371, outY: -139, cos: Math.cos(th), sin: Math.sin(th)};
 // story beats, as scroll progress (0..1)
 // the story takes the first part of the scroll; the rest is the dive through the label hole
-const PS = .442, D = {dive: [.5, .585], open: [.559, .6175]}, PEND = .64;
+const PS = .442, D = {dive: [.45, .535], open: [.509, .5675]}, PEND = .59;
 const T = {flip1: [.10, .20], flip2: [.27, .36], peek: [.30, .36], slide: [.37, .47], fly: [.47, .64], land: [.64, .70], onPlat: .70, demo: [.765, .8, .85, .885], live: .92};
 
 const tip = a => { const r = a * Math.PI / 180; return [G.P[0] - G.La * Math.sin(r), G.P[1] + G.La * Math.cos(r)]; };
@@ -549,7 +549,7 @@ function camAt(p, r) {
 }
 
 // ---------- captions ----------
-const CW = [[-1, -1, .07, .11], [.11, .14, .25, .29], [.34, .37, .46, .49], [.49, .52, .63, .67], [.74, .77, .86, .89], [.9, .93, 2, 2], [.497, .51, .54, .559]];
+const CW = [[-1, -1, .07, .11], [.11, .14, .25, .29], [.34, .37, .46, .49], [.49, .52, .63, .67], [.74, .77, .86, .89], [.9, .93, 2, 2], [.447, .46, .49, .509]];
 const capAlpha = (p, w) => p < w[1] ? seg(p, w[0], w[1]) : 1 - seg(p, w[2], w[3]);
 
 // ---------- turntable controls ----------
@@ -837,9 +837,6 @@ function frame(t) {
     lit(R.led, .05, .5); lit(spds[0], .35, .75); lit(spds[1], .55, .95); lit(playBtn, .75, 1.25);
     if (L < .5) { R.led.style.background = '#e0aa52'; R.led.style.boxShadow = '0 0 10px #e0aa52'; }
     k.impOn = true;
-  } else if (k.motor && k.needle && k.speed > .05) {
-    R.glow.style.opacity = ((.1 + .32 * Math.exp(-((k.elapsed / (60 / 84)) % 1) * 5)) * dg).toFixed(3); k.pulse = true;
-  } else if (k.pulse && !k.impOn) { k.pulse = false; R.glow.style.opacity = 0;
   } else if (k.impOn) {
     k.impOn = false; uiKey = '';
     [R.ring1, R.ring2, R.glow].forEach(el => { el.style.opacity = 0; });
@@ -894,7 +891,7 @@ function frame(t) {
   stage.style.setProperty('--ly', lerp(30, 62, lit).toFixed(1) + '%');
 
   caps.forEach((c, i) => {
-    const q = i === 6 ? P : p, al = capAlpha(q, CW[i]) * (i === 0 ? E.o3(seg(ip, .55, 1)) : 1) * (i === 5 ? 1 - seg(P, .481, .504) : 1);
+    const q = i === 6 ? P : p, al = capAlpha(q, CW[i]) * (i === 0 ? E.o3(seg(ip, .55, 1)) : 1) * (i === 5 ? 1 - seg(P, .431, .454) : 1);
     c.style.opacity = al.toFixed(3);
     c.style.setProperty('--dy', ((1 - al) * (q < CW[i][1] ? 24 : -24)).toFixed(1) + 'px');
     c.classList.toggle('on', al > .5);
